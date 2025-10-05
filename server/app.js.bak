@@ -1,0 +1,15 @@
+const express = require('express');
+const resumesRoute = require('./routes/resumes');
+const jobsRoute = require('./routes/jobs');
+const askRoute = require('./routes/ask');
+
+const app = express();
+app.use(express.json());
+app.use('/api/resumes', resumesRoute);
+app.use('/api/jobs', jobsRoute);
+app.use('/api/ask', askRoute);
+
+// static frontend
+app.use(express.static('../public'));
+
+module.exports = app;

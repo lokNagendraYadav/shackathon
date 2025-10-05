@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Jobs</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #60a5fa;
+      text-align: center;
+    }
+
+    form {
+      background: rgba(255,255,255,0.05);
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    input, textarea {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      width: 100%;
+      color: #0f172a;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    button {
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #3b82f6, #06b6d4);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    #jobout {
+      margin-top: 24px;
+      padding: 16px;
+      width: 100%;
+      max-width: 600px;
+      background: rgba(0,0,0,0.4);
+      border-radius: 10px;
+      font-family: monospace;
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      color: #d1fae5;
+    }
+  </style>
+</head>
+<body>
+  <h1>Create Job</h1>
+
+  <form id="jobForm">
+    <input id="title" placeholder="Job Title" required/>
+    <textarea id="requirements" placeholder="Requirements (one per line)" required></textarea>
+    <button type="submit">Create Job</button>
+  </form>
+
+  <pre id="jobout"></pre>
+
+  <script>
+    document.getElementById('jobForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const title = document.getElementById('title').value;
+      const requirements = document.getElementById('requirements').value
+        .split('\n')
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      try {
+        const res = await fetch('/api/jobs', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ title, requirements })
+        });
+        const j = await res.json();
+        document.getElementById('jobout').textContent = JSON.stringify(j, null, 2);
+      } catch (err) {
+        document.getElementById('jobout').textContent = 'Error: ' + err.message;
+      }
+    });
+  </script>
+</body>
+</html>

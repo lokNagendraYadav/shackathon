@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ResumeRAG — Dashboard</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container row">
+      <h1 class="brand">ResumeRAG</h1>
+      <nav class="nav">
+        <a href="/upload.html" class="btn small">Upload</a>
+        <a href="/search.html" class="btn small">Search</a>
+        <a href="/jobs.html" class="btn small">Jobs</a>
+        <a href="/candidate.html" class="btn small">Candidate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2>Your resumés — searchable, evidence-backed, and matchable</h2>
+      <p class="lede">Upload multiple resumés, ask natural queries, and match candidates to jobs with traceable evidence snippets.</p>
+
+      <div class="cta-row">
+        <a class="btn primary large" href="upload.html">Upload Resumes</a>
+        <a class="btn ghost large" href="search.html">Ask / Search</a>
+      </div>
+    </section>
+
+    <section class="cards row" id="stats">
+      <div class="card">
+        <h3 id="resumes-count">—</h3>
+        <p>Resumés indexed</p>
+      </div>
+      <div class="card">
+        <h3 id="chunks-count">—</h3>
+        <p>Text chunks</p>
+      </div>
+      <div class="card">
+        <h3 id="jobs-count">—</h3>
+        <p>Jobs created</p>
+      </div>
+      <div class="card">
+        <h3 id="server-health">—</h3>
+        <p>Server status</p>
+      </div>
+    </section>
+
+    <section class="quick">
+      <h3>Quick actions</h3>
+      <div class="row actions">
+        <button class="btn" id="upload-btn">Open Upload</button>
+        <button class="btn" id="search-btn">Open Search</button>
+        <button class="btn" id="jobs-btn">Open Jobs</button>
+        <button class="btn" id="candidate-btn">Open Candidate</button>
+        <button class="btn subtle" id="refresh-btn">Refresh stats</button>
+      </div>
+      <div id="statusLog" class="log">Last check: —</div>
+    </section>
+
+    <footer class="footer">
+      <small>ResumeRAG • Running on <span id="host">localhost:3000</span></small>
+    </footer>
+  </main>
+
+  <script src="/js/main.js" type="module"></script>
+</body>
+</html>
